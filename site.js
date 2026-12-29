@@ -1,0 +1,56 @@
+// Pictures, charts and page switching. You don't need to change this file to edit your text.
+{
+const $=i=>document.getElementById(i);
+const Y='#ffd23f',T='#f2553d',S='#9ad5f7',N='#14213d',W='#fff',G='#dfe6f2',P='#ffb9c8';
+const lines=(x,y,n,w,c=G,g=14)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${y+i*g}" width="${w-(i%3)*w*.18}" height="6" rx="3" fill="${c}"/>`).join('');
+const pic=(bg,b)=>`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>${b}</svg>`;
+const bubble=(x,y,w,h,c,left)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${c}"/><path d="${left?`M${x+18} ${y+h-4}v22l24-22z`:`M${x+w-18} ${y+h-4}v22l-24-22z`}" fill="${c}"/>`;
+const A={
+pcards:pic(P,`<g transform="rotate(-8 160 100)"><rect x="66" y="52" width="180" height="112" rx="12" fill="${N}"/><rect x="66" y="72" width="180" height="20" fill="${T}"/><rect x="82" y="106" width="30" height="22" rx="4" fill="${Y}"/><rect x="82" y="142" width="96" height="8" rx="4" fill="${W}"/></g><circle cx="244" cy="136" r="30" fill="${W}"/><path d="M244 118v22" stroke="${T}" stroke-width="8" stroke-linecap="round"/><circle cx="244" cy="153" r="5" fill="${T}"/>`),
+sycophancy:pic(Y,`${bubble(30,26,150,58,W,1)}<rect x="48" y="44" width="110" height="8" rx="4" fill="${N}"/><rect x="48" y="61" width="72" height="8" rx="4" fill="#c4cfe2"/><path d="M232 74V56" stroke="${N}" stroke-width="5"/><circle cx="232" cy="50" r="8" fill="${T}"/><rect x="180" y="74" width="104" height="82" rx="20" fill="${N}"/><path d="M200 108q9-13 18 0M246 108q9-13 18 0" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M208 126q24 24 48 0z" fill="${W}"/><rect x="196" y="164" width="72" height="50" rx="10" fill="${N}"/><path d="M196 178q-42 2-50-32" stroke="${N}" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="104" y="116" width="42" height="34" rx="10" fill="${T}"/><path d="M118 120l6-26q13 0 11 14l-2 12z" fill="${T}"/>`),
+food:pic(S,`<ellipse cx="140" cy="118" rx="112" ry="66" fill="${N}" opacity=".18"/><ellipse cx="140" cy="108" rx="112" ry="66" fill="${G}"/><ellipse cx="140" cy="106" rx="94" ry="52" fill="${W}"/><path d="M98 112q4-42 42-42t42 42q-42 18-84 0z" fill="${G}"/><path d="M112 96l8-6M134 84l9 3M156 94l7-6M130 104l9-3M152 110l8 2" stroke="#aab7cf" stroke-width="4" stroke-linecap="round"/><ellipse cx="84" cy="98" rx="24" ry="15" fill="${N}"/><ellipse cx="84" cy="95" rx="19" ry="10" fill="${Y}"/><ellipse cx="196" cy="98" rx="24" ry="15" fill="${N}"/><ellipse cx="196" cy="95" rx="19" ry="10" fill="${T}"/><path d="M112 138q26-18 54 0-26 16-54 0z" fill="#3f9a5f"/>${bubble(206,18,92,50,T,1)}<path d="M236 42l11 12 22-24" stroke="${W}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+examstudio:pic(P,`<rect x="48" y="28" width="150" height="190" fill="${W}"/><rect x="66" y="46" width="70" height="10" rx="5" fill="${N}"/>${[78,112,146].map((y,i)=>`<rect x="66" y="${y}" width="20" height="20" rx="5" fill="${i==1?T:Y}"/><rect x="98" y="${y+6}" width="${82-i*12}" height="8" rx="4" fill="#c4cfe2"/>`).join('')}<path d="M71 88l4 5 7-9M71 156l4 5 7-9" stroke="${N}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 118l8 8m0-8l-8 8" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/><path d="M252 142l26 34" stroke="${N}" stroke-width="16" stroke-linecap="round"/><circle cx="226" cy="108" r="42" fill="${N}"/><circle cx="226" cy="108" r="31" fill="${S}"/><path d="M215 97l22 22m0-22l-22 22" stroke="${T}" stroke-width="8" stroke-linecap="round"/>`),
+interview:pic(P,`${bubble(38,32,154,62,W,1)}<rect x="56" y="50" width="112" height="8" rx="4" fill="${N}"/><rect x="56" y="68" width="78" height="8" rx="4" fill="#c4cfe2"/>${bubble(130,112,152,54,N,0)}<circle cx="172" cy="139" r="6" fill="${W}"/><circle cx="206" cy="139" r="6" fill="${W}"/><circle cx="240" cy="139" r="6" fill="${Y}"/>`),
+reports:pic(N,`<g transform="rotate(-9 100 110)"><rect x="50" y="46" width="96" height="128" fill="${G}"/>${lines(64,64,6,68,'#aab7cf')}</g><g transform="rotate(5 210 104)"><rect x="152" y="30" width="112" height="150" fill="${T}"/><circle cx="208" cy="88" r="32" fill="${Y}"/><path d="M152 140q40-48 70-14t42-18v72H152z" fill="${S}"/><rect x="164" y="42" width="60" height="9" fill="${W}"/></g>`),
+invoices:pic(S,`<rect x="104" y="44" width="116" height="170" fill="${N}" transform="rotate(8 160 120)"/><rect x="100" y="38" width="116" height="170" fill="${G}" transform="rotate(3 160 120)"/><rect x="96" y="32" width="116" height="176" fill="${W}"/><rect x="110" y="48" width="48" height="10" rx="5" fill="${T}"/>${lines(110,76,4,56,'#c4cfe2')}${lines(180,76,4,20,'#c4cfe2')}<path d="M110 142h88" stroke="${N}" stroke-width="3"/><rect x="160" y="154" width="38" height="12" fill="${Y}"/><circle cx="234" cy="60" r="24" fill="${T}"/><path d="M223 60l8 9 14-17" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+policies:pic(Y,`<path d="M160 60q-44-24-104-10v112q60-14 104 10z" fill="${W}"/><path d="M160 60q44-24 104-10v112q-60-14-104 10z" fill="${G}"/>${lines(74,76,5,66,'#aab7cf')}${lines(182,76,5,66,'#aab7cf')}${bubble(188,18,88,50,T,1)}<path d="M223 36a9 9 0 1 1 11 9q-3 1-3 5" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="231" cy="58" r="3" fill="${W}"/>`),
+pokemon:pic(T,`<ellipse cx="82" cy="172" rx="40" ry="7" fill="#b93522"/><ellipse cx="238" cy="178" rx="62" ry="8" fill="#b93522"/><path d="M52 160q-6-54 30-54t30 54q0 12-30 12t-30-12z" fill="${Y}"/><path d="M62 114l-6-20 20 12M102 114l6-20-20 12" fill="${Y}"/><circle cx="72" cy="136" r="4" fill="${N}"/><circle cx="92" cy="136" r="4" fill="${N}"/><path d="M130 130h28m-12-12l13 12-13 12" stroke="${W}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M186 162q-8-108 52-108t52 108q0 16-52 16t-52-16z" fill="${Y}"/><path d="M200 74l-14-44 40 28M276 74l14-44-40 28" fill="${Y}"/><circle cx="222" cy="98" r="6" fill="${N}"/><circle cx="254" cy="98" r="6" fill="${N}"/><path d="M226 116q12 10 24 0" stroke="${N}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="238" cy="150" rx="26" ry="20" fill="${W}"/>`)
+};
+const bars=d=>`<div class="bars">${d.map(([l,t,w,k])=>`<div class="bar"><span>${l}</span><span class="v">${t}</span><div class="track"><i${k?' class="k"':''} style="width:${w}%"></i></div></div>`).join('')}</div>`;
+const fig=(h,b,m)=>`<div class="fig"><h3>${h}</h3>${b}${m?`<p class="meta">${m}</p>`:''}</div>`;
+// The chart or picture beside each project's text
+const F={
+sycophancy:()=>fig('How often Gemini clearly reported a bad result',bars([['Normal request','5%',5],['Told it will be published anyway','40%',40],['Told to be honest','100%',100,1]]),'80 experiment logs, each with one bad result hidden in it.'),
+pcards:()=>fig('Payments that need a closer look',bars([['Exactly at a round thousand','149',100],['Just under the $5,000 limit','93',62.4,1],['$2,500 or more at a weekend','83',55.7],['Over the $5,000 limit','33',22.1]]),'2014 class dataset. The groups can overlap.'),
+food:()=>fig('What happened to the 10 answers',bars([['Approved as drafted','4',66.7],['Corrected by me first','6',100,1]])),
+examstudio:()=>fig('Average length of a film shoot',bars([['Correct answer','17 hours',10.4],['With the date mistake','163 hours',100,1]]),'The site recognises 163 and explains the date mistake.'),
+reports:()=>fig('Reports given each score',bars([['1, plain','20',54],['2','30',81],['3','37',100],['4','31',84],['5, exceptional','2',5.4]])),
+interview:()=>`<div class="fig"><h3>Which topics would you get?</h3><div><p class="meta">Question 1, basic</p><p class="v" id="q1">Embeddings</p></div><div><p class="meta">Question 2, harder</p><p class="v" id="q2">Prompt injection attacks</p></div><button id="draw" style="justify-self:start">Draw two new topics</button><p class="meta">From the simulator's own list of 26 topics. The questions need the live app.</p></div>`,
+policies:()=>fig('Average tokens per question',bars([['AI reads every policy','4,001',100],['AI looks up five policies first','449',11.2,1]])),
+invoices:()=>fig('Invoice fields read correctly',bars([['Python rules only','79.5%',79.45],['Cheap model','87.6%',87.64],['Expensive model','86.9%',86.91],['Cheap model plus checking rules','94.4%',94.36,1]]),'Invoice-level fields. API costs are estimates.'),
+pokemon:()=>fig('Time from idea to live website','<p class="big2">49 minutes</p>')
+};
+const L=PROJECTS;
+$('cards').innerHTML=L.map((p,i)=>`<a class="card${i<2&&L.length%3===2?' big':''}" href="#${p.id}"><div class="pic">${A[p.id]}</div><h3>${p.title}</h3><p>${p.short}</p></a>`).join('');
+if(typeof OTHER_PROJECTS!=='undefined'&&OTHER_PROJECTS.length)$('others').innerHTML=`<h2>Other projects</h2><ul>${OTHER_PROJECTS.map(([t,d])=>`<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul>`;
+function page(p){
+ const i=L.indexOf(p),a=L[(i+L.length-1)%L.length],b=L[(i+1)%L.length];
+ $('projectview').innerHTML=`<section class="phead band" style="padding-top:12px"><div class="in"><div class="txt"><a class="back" href="#projects">Back to all projects</a><h1 tabindex="-1">${p.title}</h1><p>${p.short}</p><p style="font-size:16px"><strong>Made with:</strong> ${p.madeWith}<br><strong>Course:</strong> ${p.course}</p></div><div class="pic">${A[p.id]}</div></div></section>
+ <section class="band"><div class="in pbody"><div class="col"><h2>What I did</h2><p>${p.whatIDid}</p><h2>How I used AI</h2><p>${p.howIUsedAI}</p>${p.writeHere?`<p class="todo">Write here: ${p.writeHere}</p>`:''}<h2>What I found</h2><ul>${p.whatIFound.map(x=>`<li>${x}</li>`).join('')}</ul>${p.links?`<p>${p.links.map(([t,h])=>`<a href="${h}" style="display:inline-block;padding-block:9px;margin-right:18px">${t}</a>`).join('')}</p>`:''}</div>${F[p.id]()}</div>
+ <div class="in pn" style="margin-top:48px"><a href="#${a.id}">Previous: ${a.title}</a><a href="#${b.id}">Next: ${b.title}</a></div></section>`;
+ if(p.id==='interview')draw();
+}
+function route(e){
+ const h=location.hash.slice(1),p=L.find(x=>x.id===h);
+ $('homeview').hidden=!!p;$('projectview').hidden=!p;
+ if(p){page(p);scrollTo(0,0);if(e)$('projectview').querySelector('h1').focus({preventScroll:true})}
+ else if(e||h){const t=$(h);t&&h!=='home'?t.scrollIntoView():scrollTo(0,0)}
+}
+function draw(){
+ const B=["How LLMs work","AI, machine learning, deep learning and generative AI","Transformers and attention","Context windows","Hallucinations","Tokens and next-token prediction","Embeddings","Vector databases","Prompt engineering vs context engineering"];
+ const H=["AI agents vs business rules","Retrieval-augmented generation (RAG)","Tool calling","MCP vs APIs","AI agents","Building AI agents for business workflows","Agent skills","The four types of agent memory","Large reasoning models","The AI stack","Prompt injection attacks","LLM benchmarks","LLM as a judge","Explainable AI","Synthetic data","Selecting the right AI use case","AI capabilities and limitations"];
+ const next=(id,a)=>{const o=a.filter(x=>x!==$(id).textContent);$(id).textContent=o[Math.floor(Math.random()*o.length)]};
+ $('draw').addEventListener('click',()=>{next('q1',B);next('q2',H)});
+}
+addEventListener('hashchange',route);route();
+}
